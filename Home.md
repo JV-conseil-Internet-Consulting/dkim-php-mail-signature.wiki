@@ -6,4 +6,7 @@ This policy advises DMARC-compliant email servers to reject emails with @gmail.c
 
 Impacted emails include those sent from your Servers where the “from” address displays your organization’s @gmail.com address, but the email originates from our mail servers.
 
-This is also true for G suite with your domain name...
+This is also true for G suite with your domain name... You may see this line in your email headers:
+```
+dkim=neutral (body hash did not verify) header.i=@gmail.com header.s=gmail header.b=PltdaBWt;
+```
