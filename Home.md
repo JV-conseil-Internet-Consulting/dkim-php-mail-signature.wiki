@@ -3,13 +3,31 @@
 [![License BSD 3-Clause](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](LICENSE)
 [![Follow JV conseil – Internet Consulting on Twitter](https://img.shields.io/twitter/follow/JVconseil.svg?style=social&logo=twitter)](https://twitter.com/JVconseil)
 
-> 🔏 Stand-alone DKIM class to sign your emails with a 2048 bit private key hashed with SHA-256 algorithm.
-
 ![DkimPhpMailSignature](https://user-images.githubusercontent.com/8126807/69017623-83495b80-09a8-11ea-8eee-757594d4e6ab.png)
 
-# Usage
+# Introducing DKIMmail class
 
-Sample lines to import into your mail code to start signing with DKIM:
+> 📬 Stand-alone class to send DKIM signed emails with a 2048 bit private key hashed with SHA-256 algorithm.
+
+```
+// init
+$mail = new DKIMmail('/www/inc/config/jv-conseil/dkim-php-mail-signature/config.inc.php') ;
+
+// parameters
+$mail->from    = "Sender" <sender@yourdomain.com> ;
+$mail->to      = "Recipient" <recipient@yourdomain.com> ;
+$mail->subject = "Your Mail Subject" ;
+$mail->body    = "Your Mail Message." ;
+$mail->attach("/path/to/your/attachment.jpg", "NameOfYourAttachment.jpg") ;
+
+// send!
+$mail->send() ;
+```
+
+# DKIMsign class
+
+> 🔏 Stand-alone DKIM class to sign your emails with a 2048 bit private key hashed with SHA-256 algorithm. Sample lines to import into your mail code to start signing with DKIM:
+
 ```
 require_once __DIR__ . '/../vendor/autoload.php' ; // Autoload files using Composer autoload
 use JVconseil\DkimPhpMailSignature\DKIMsign ;
@@ -29,25 +47,6 @@ $signed_headers = $sign->get_signed_headers($to, $subject, $message, $headers) ;
 
 // send email
 mail($to, $subject, $message, $signed_headers.$headers) ;
-```
-
-# Introducing DKIMmail class
-
-> 📬 Stand-alone class to send DKIM signed emails with a 2048 bit private key hashed with SHA-256 algorithm.
-
-```
-// init
-$mail = new DKIMmail('/www/inc/config/jv-conseil/dkim-php-mail-signature/config.inc.php') ;
-
-// parameters
-$mail->from    = "Sender" <sender@yourdomain.com> ;
-$mail->to      = "Recipient" <recipient@yourdomain.com> ;
-$mail->subject = "Your Mail Subject" ;
-$mail->body    = "Your Mail Message." ;
-$mail->attach("/path/to/your/attachment.jpg", "NameOfYourAttachment.jpg") ;
-
-// send!
-$mail->send() ;
 ```
 
 # Documentation 
